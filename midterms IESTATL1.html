@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IESTAT L1</title>
+    <style>
+        body {
+            font-family: Georgia, sans-serif;
+            margin: 30px;
+	align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        input[type="text"], button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #98FF98;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EXAM SCORES & MISSED ACTIVITIES</h1>
+<H5>SECTION L1</H5>
+        <form>
+            <label for="studentID">Enter Student ID (XX-XXXX-XXX):</label>
+            <input type="text" id="studentID" name="studentID" placeholder="XX-XXXX-XXX" required>
+            <button type="button" onclick="displayResults()">Get Results</button>
+        </form>
+
+        <div class="result">
+            <h2>Results</h2>
+            <p><strong>Prelim Score (100):</strong> <span id="testScore">--</span></p>
+ 	    <p><strong>Midterm Score (100):</strong> <span id="testScore2">--</span></p>
+		<p><strong>Midterm Grade (5):</strong> <span id="testScore3">--</span></p>
+            <p><strong>Missed Quizzes:</strong> <span id="missedQuizzes">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Embedded data (replace with your actual data)
+        const studentData = {
+'25-3666-629':{testScore: 80,testScore2: 96,testScore3: 4.8,missedQuizzes: ''},
+'25-2883-272':{testScore: 60,testScore2: 88,testScore3: 4.6,missedQuizzes: ''},
+'25-2947-159':{testScore: 100,testScore2: 92,testScore3: 4.9,missedQuizzes: ''},
+'25-9963-211':{testScore: 97,testScore2: 88,testScore3: 4.9,missedQuizzes: ''},
+'25-8256-386':{testScore: 84,testScore2: 88,testScore3: 4.8,missedQuizzes: ''},
+'25-0806-657':{testScore: 97,testScore2: 0,testScore3: 2.8,missedQuizzes: 'Present Economy 2, Annuity Cashflows'},
+'25-9602-930':{testScore: 97,testScore2: 68,testScore3: 4.7,missedQuizzes: ''},
+'18-0890-759':{testScore: 50,testScore2: 68,testScore3: 3.7,missedQuizzes: 'Present Economy 1'},
+'25-8913-512':{testScore: 94,testScore2: 76,testScore3: 4.8,missedQuizzes: ''},
+'17-0439-863':{testScore: 94,testScore2: 88,testScore3: 4.2,missedQuizzes: 'Present Economy 1'},
+'25-0212-853':{testScore: 87,testScore2: 88,testScore3: 4.8,missedQuizzes: ''},
+'25-1708-183':{testScore: 94,testScore2: 80,testScore3: 4.8,missedQuizzes: ''},
+'19-4730-535':{testScore: 87,testScore2: 64,testScore3: 3.9,missedQuizzes: 'Annuity Cashflows'},
+'25-3228-792':{testScore: 74,testScore2: 80,testScore3: 4.7,missedQuizzes: ''},
+'25-8257-122':{testScore: 70,testScore2: 84,testScore3: 4.7,missedQuizzes: ''},
+'22-3332-249':{testScore: 97,testScore2: 100,testScore3: 5,missedQuizzes: ''},
+'25-1953-187':{testScore: 90,testScore2: 92,testScore3: 4.9,missedQuizzes: ''},
+'25-8588-653':{testScore: 97,testScore2: 88,testScore3: 4.9,missedQuizzes: ''},
+'21-2760-494':{testScore: 94,testScore2: 0,testScore3: 1.4,missedQuizzes: 'Present Economy 1, Present Economy 2, Single Cashflows, Annuity Cashflows'},
+'25-3843-703':{testScore: 94,testScore2: 100,testScore3: 5,missedQuizzes: ''},
+'25-9789-509':{testScore: 80,testScore2: 72,testScore3: 4.6,missedQuizzes: ''},
+'25-2866-666':{testScore: 74,testScore2: 76,testScore3: 4.6,missedQuizzes: ''},
+'25-1261-549':{testScore: 94,testScore2: 80,testScore3: 4.8,missedQuizzes: ''},
+'25-9558-448':{testScore: 90,testScore2: 68,testScore3: 4.7,missedQuizzes: ''},
+'25-0265-701':{testScore: 94,testScore2: 88,testScore3: 4.9,missedQuizzes: ''},
+'19-4082-333':{testScore: 54,testScore2: 80,testScore3: 4.5,missedQuizzes: ''},
+'25-0189-604':{testScore: 90,testScore2: 88,testScore3: 4.8,missedQuizzes: ''},
+'25-2157-886':{testScore: 90,testScore2: 84,testScore3: 4.8,missedQuizzes: ''},
+'25-10051-567':{testScore: 87,testScore2: 64,testScore3: 4.6,missedQuizzes: ''},
+'13-1911-323':{testScore: 74,testScore2: 80,testScore3: 4.7,missedQuizzes: ''},
+'25-2480-235':{testScore: 97,testScore2: 92,testScore3: 4.9,missedQuizzes: ''},
+'23-3305-568':{testScore: 70,testScore2: 48,testScore3: 4.4,missedQuizzes: ''},
+'23-6673-590':{testScore: 0,testScore2: 0,testScore3: 0,missedQuizzes: 'Present Economy 1, Present Economy 2, Single Cashflows, Annuity Cashflows, Gradient Cashflows'},
+'25-4360-308':{testScore: 80,testScore2: 80,testScore3: 4.7,missedQuizzes: ''},
+'20-8162-742':{testScore: 100,testScore2: 0,testScore3: 1.5,missedQuizzes: 'Present Economy 2, Single Cashflows, Annuity Cashflows, Gradient Cashflows'},
+'25-4268-333':{testScore: 94,testScore2: 80,testScore3: 4.8,missedQuizzes: ''},
+'25-2218-937':{testScore: 104,testScore2: 92,testScore3: 5,missedQuizzes: ''},
+'23-2172-686':{testScore: 100,testScore2: 72,testScore3: 4.8,missedQuizzes: ''},
+'23-6899-772':{testScore: 94,testScore2: 64,testScore3: 4.7,missedQuizzes: ''},
+'25-0031-206':{testScore: 90,testScore2: 64,testScore3: 4.7,missedQuizzes: ''},
+'25-1586-828':{testScore: 100,testScore2: 96,testScore3: 5,missedQuizzes: ''},
+'25-3771-978':{testScore: 67,testScore2: 88,testScore3: 4.7,missedQuizzes: ''},
+'25-3034-415':{testScore: 90,testScore2: 92,testScore3: 4.9,missedQuizzes: ''},
+'25-3835-391':{testScore: 100,testScore2: 96,testScore3: 5,missedQuizzes: ''},
+'23-1326-240':{testScore: 87,testScore2: 92,testScore3: 4.8,missedQuizzes: ''},
+'25-2920-779':{testScore: 94,testScore2: 96,testScore3: 4.9,missedQuizzes: ''},
+'25-9834-882':{testScore: 97,testScore2: 88,testScore3: 4.9,missedQuizzes: ''},
+'25-9969-911':{testScore: 90,testScore2: 92,testScore3: 4.9,missedQuizzes: ''},
+'13-1161-129':{testScore: 0,testScore2: 60,testScore3: 4,missedQuizzes: ''},
+'2011-02632':{testScore: 64,testScore2: 72,testScore3: 4.5,missedQuizzes: ''},
+        };
+
+        function displayResults() {
+            const studentID = document.getElementById('studentID').value;
+
+            // Check if the student ID exists in the data
+            if (studentData[studentID]) {
+                document.getElementById('testScore').textContent = studentData[studentID].testScore;
+		document.getElementById('testScore2').textContent = studentData[studentID].testScore2;
+		document.getElementById('testScore3').textContent = studentData[studentID].testScore3;
+                document.getElementById('missedQuizzes').textContent = studentData[studentID].missedQuizzes;
+            } else {
+                document.getElementById('testScore').textContent = 'N/A';
+		document.getElementById('testScore2').textContent = 'N/A';
+		document.getElementById('testScore3').textContent = 'N/A';
+                document.getElementById('missedQuizzes').textContent = 'N/A';
+                alert('Student ID not found!');
+            }
+        }
+    </script>
+</body>
+</html>

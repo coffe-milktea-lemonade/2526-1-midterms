@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA MIDTERM H2</title>
+    <style>
+        body {
+            font-family: Georgia, sans-serif;
+            margin: 30px;
+	align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        input[type="text"], button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #98FF98;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EXAM SCORES & MISSED ACTIVITIES</h1>
+<H5>SECTION H2</H5>
+        <form>
+            <label for="studentID">Enter Student ID (XX-XXXX-XXX):</label>
+            <input type="text" id="studentID" name="studentID" placeholder="XX-XXXX-XXX" required>
+            <button type="button" onclick="displayResults()">Get Results</button>
+        </form>
+
+        <div class="result">
+            <h2>Results</h2>
+            <p><strong>Prelim Score (100):</strong> <span id="testScore">--</span></p>
+ 	    <p><strong>Midterm Score (100):</strong> <span id="testScore2">--</span></p>
+		<p><strong>Midterm Grade (5):</strong> <span id="testScore3">--</span></p>
+            <p><strong>Missed Quizzes:</strong> <span id="missedQuizzes">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Embedded data (replace with your actual data)
+        const studentData = {
+'21-5222-298':{testScore: 96.6,testScore2: 64.5,testScore3: 4.7,missedQuizzes: ''},
+'23-4889-345':{testScore: 69.8,testScore2: 4.2,testScore3: 0,missedQuizzes: ''},
+'23-2564-615':{testScore: 96.6,testScore2: 36.8,testScore3: 3.1,missedQuizzes: 'Present Economy 1, Gradient Cashflows'},
+'21-0222-889':{testScore: 0,testScore2: 2.3,testScore3: 3,missedQuizzes: 'Present Economy 2, Annuity Cashflows, Gradient Cashflows'},
+'23-6292-348':{testScore: 100,testScore2: 11.5,testScore3: 2.9,missedQuizzes: 'Present Economy 2, Single Cashflows'},
+'23-4461-829':{testScore: 69.3,testScore2: 4.1,testScore3: 4,missedQuizzes: 'Present Economy 1, Single Cashflows, Annuity Cashflows, Gradient Cashflows'},
+'23-1912-570':{testScore: 93.1,testScore2: 77.4,testScore3: 4.8,missedQuizzes: ''},
+'24-7808-616':{testScore: 84.8,testScore2: 4.4,testScore3: 0,missedQuizzes: ''},
+'22-1762-648':{testScore: 100,testScore2: 81.3,testScore3: 4.9,missedQuizzes: ''},
+'20-3339-409':{testScore: 0,testScore2: 1.2,testScore3: 4,missedQuizzes: 'Present Economy 1, Single Cashflows, Annuity Cashflows, Gradient Cashflows'},
+'22-2420-977':{testScore: 100,testScore2: 100,testScore3: 5,missedQuizzes: ''},
+'20-3124-413':{testScore: 0,testScore2: 2.4,testScore3: 1,missedQuizzes: 'Annuity Cashflows'},
+'23-1495-982':{testScore: 89.7,testScore2: 0,testScore3: 4.2,missedQuizzes: ''},
+'22-1260-679':{testScore: 44.6,testScore2: 3.5,testScore3: 1,missedQuizzes: 'Gradient Cashflows'},
+'23-1626-937':{testScore: 96.6,testScore2: 60.3,testScore3: 4,missedQuizzes: 'Annuity Cashflows'},
+'23-2637-274':{testScore: 72.8,testScore2: 4.1,testScore3: 0,missedQuizzes: ''},
+'22-2316-973':{testScore: 100,testScore2: 0,testScore3: 3.6,missedQuizzes: 'Annuity Cashflows'},
+'22-1100-411':{testScore: 74.8,testScore2: 4.2,testScore3: 0,missedQuizzes: ''},
+'23-5094-336':{testScore: 96.6,testScore2: 84.8,testScore3: 4.9,missedQuizzes: ''},
+'2011-40076':{testScore: 0,testScore2: 1.8,testScore3: 0,missedQuizzes: ''},
+'15-4171-362':{testScore: 96.6,testScore2: 59.8,testScore3: 3.3,missedQuizzes: 'Present Economy 1, Gradient Cashflows'},
+'22-2363-154':{testScore: 76.3,testScore2: 4.4,testScore3: 0,missedQuizzes: ''},
+'23-0121-997':{testScore: 100,testScore2: 62.4,testScore3: 4,missedQuizzes: 'Gradient Cashflows'},
+'21-3202-179':{testScore: 43.3,testScore2: 3.5,testScore3: 0,missedQuizzes: ''},
+'22-1361-766':{testScore: 96.6,testScore2: 58.9,testScore3: 4,missedQuizzes: 'Gradient Cashflows'},
+'22-4811-322':{testScore: 70.9,testScore2: 3.4,testScore3: 0,missedQuizzes: ''},
+'23-0008-294':{testScore: 96.6,testScore2: 73.4,testScore3: 4.1,missedQuizzes: 'Gradient Cashflows'},
+'23-5070-807':{testScore: 0,testScore2: 2.2,testScore3: 1,missedQuizzes: 'Annuity Cashflows'},
+'21-3481-538':{testScore: 93.1,testScore2: 71.9,testScore3: 4.7,missedQuizzes: ''},
+'23-2890-836':{testScore: 99.5,testScore2: 4.9,testScore3: 0,missedQuizzes: ''},
+'22-2301-351':{testScore: 100,testScore2: 76.8,testScore3: 4.8,missedQuizzes: ''},
+'22-2027-128':{testScore: 66.8,testScore2: 4.1,testScore3: 1,missedQuizzes: 'Gradient Cashflows'},
+'21-0663-685':{testScore: 51.7,testScore2: 33.5,testScore3: 3.4,missedQuizzes: 'Present Economy 2'},
+'23-1948-732':{testScore: 78.4,testScore2: 4,testScore3: 0,missedQuizzes: ''},
+'23-6553-483':{testScore: 96.6,testScore2: 85.1,testScore3: 3.5,missedQuizzes: 'Annuity Cashflows, Gradient Cashflows'},
+'23-5252-584':{testScore: 64.4,testScore2: 3.8,testScore3: 0,missedQuizzes: ''},
+'23-1628-290':{testScore: 93.1,testScore2: 80.5,testScore3: 4.8,missedQuizzes: ''},
+'23-2259-450':{testScore: 0,testScore2: 1.4,testScore3: 1,missedQuizzes: 'Annuity Cashflows'},
+'15-1323-649':{testScore: 96.6,testScore2: 65.8,testScore3: 4,missedQuizzes: 'Gradient Cashflows'},
+'22-0853-655':{testScore: 74.1,testScore2: 4.4,testScore3: 0,missedQuizzes: ''},
+'19-5609-718':{testScore: 93.1,testScore2: 84.3,testScore3: 4.1,missedQuizzes: 'Annuity Cashflows'},
+'22-0394-713':{testScore: 74.8,testScore2: 4.3,testScore3: 0,missedQuizzes: ''},
+'22-1322-712':{testScore: 89.7,testScore2: 77.5,testScore3: 4.8,missedQuizzes: ''},
+'14-0124-766':{testScore: 66.9,testScore2: 3.9,testScore3: 1,missedQuizzes: 'Annuity Cashflows'},
+'23-2927-567':{testScore: 96.6,testScore2: 82.5,testScore3: 4.8,missedQuizzes: ''},
+'23-2500-419':{testScore: 0,testScore2: 0,testScore3: 5,missedQuizzes: 'Present Economy 1, Present Economy 2, Single Cashflows, Annuity Cashflows, Gradient Cashflows'},
+'23-2840-503':{testScore: 0,testScore2: 57.6,testScore3: 3.9,missedQuizzes: ''},
+'22-3716-966':{testScore: 0,testScore2: 1.6,testScore3: 2,missedQuizzes: 'Present Economy 2, Annuity Cashflows, Gradient Cashflows'},
+'23-0484-132':{testScore: 89.7,testScore2: 0,testScore3: 2.8,missedQuizzes: 'Annuity Cashflows, Gradient Cashflows'},
+'23-5092-225':{testScore: 59.3,testScore2: 3.3,testScore3: 0,missedQuizzes: ''},
+        };
+
+        function displayResults() {
+            const studentID = document.getElementById('studentID').value;
+
+            // Check if the student ID exists in the data
+            if (studentData[studentID]) {
+                document.getElementById('testScore').textContent = studentData[studentID].testScore;
+		document.getElementById('testScore2').textContent = studentData[studentID].testScore2;
+		document.getElementById('testScore3').textContent = studentData[studentID].testScore3;
+                document.getElementById('missedQuizzes').textContent = studentData[studentID].missedQuizzes;
+            } else {
+                document.getElementById('testScore').textContent = 'N/A';
+		document.getElementById('testScore2').textContent = 'N/A';
+		document.getElementById('testScore3').textContent = 'N/A';
+                document.getElementById('missedQuizzes').textContent = 'N/A';
+                alert('Student ID not found!');
+            }
+        }
+    </script>
+</body>
+</html>

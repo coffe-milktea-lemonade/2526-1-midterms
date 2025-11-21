@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA MIDTERM M3</title>
+    <style>
+        body {
+            font-family: Georgia, sans-serif;
+            margin: 30px;
+	align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        input[type="text"], button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #98FF98;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EXAM SCORES & MISSED ACTIVITIES</h1>
+<H5>SECTION M3</H5>
+        <form>
+            <label for="studentID">Enter Student ID (XX-XXXX-XXX):</label>
+            <input type="text" id="studentID" name="studentID" placeholder="XX-XXXX-XXX" required>
+            <button type="button" onclick="displayResults()">Get Results</button>
+        </form>
+
+        <div class="result">
+            <h2>Results</h2>
+            <p><strong>Prelim Score (100):</strong> <span id="testScore">--</span></p>
+ 	    <p><strong>Midterm Score (100):</strong> <span id="testScore2">--</span></p>
+		<p><strong>Midterm Grade (5):</strong> <span id="testScore3">--</span></p>
+            <p><strong>Missed Quizzes:</strong> <span id="missedQuizzes">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Embedded data (replace with your actual data)
+        const studentData = {
+'24-1651-309':{testScore: 60,testScore2: 52.5,testScore3: 4.3,missedQuizzes: ''},
+'24-1436-917':{testScore: 84,testScore2: 80.3,testScore3: 4.7,missedQuizzes: ''},
+'24-7247-546':{testScore: 100,testScore2: 29.3,testScore3: 4.5,missedQuizzes: ''},
+'24-2567-313':{testScore: 36,testScore2: 29.3,testScore3: 1.7,missedQuizzes: 'Descriptive statistic 2'},
+'16-0027-758':{testScore: 100,testScore2: 72.7,testScore3: 3.6,missedQuizzes: 'Confidence Interval'},
+'22-3096-592':{testScore: 48,testScore2: 0,testScore3: 0.4,missedQuizzes: 'Descriptive statistic 2, Confidence Interval'},
+'24-0910-305':{testScore: 100,testScore2: 76.7,testScore3: 3.7,missedQuizzes: 'Descriptive statistic 2'},
+'24-2759-927':{testScore: 84,testScore2: 49.3,testScore3: 4.5,missedQuizzes: ''},
+'24-2595-460':{testScore: 96,testScore2: 59,testScore3: 4.7,missedQuizzes: ''},
+'24-4418-681':{testScore: 60,testScore2: 42.7,testScore3: 0.8,missedQuizzes: 'Descriptive statistic 2, Confidence Interval'},
+'22-1126-470':{testScore: 48,testScore2: 78.3,testScore3: 2.1,missedQuizzes: 'Descriptive statistic 2'},
+'24-3110-217':{testScore: 88,testScore2: 62.3,testScore3: 2.3,missedQuizzes: 'Descriptive statistic 2'},
+
+        };
+
+        function displayResults() {
+            const studentID = document.getElementById('studentID').value;
+
+            // Check if the student ID exists in the data
+            if (studentData[studentID]) {
+                document.getElementById('testScore').textContent = studentData[studentID].testScore;
+		document.getElementById('testScore2').textContent = studentData[studentID].testScore2;
+		document.getElementById('testScore3').textContent = studentData[studentID].testScore3;
+                document.getElementById('missedQuizzes').textContent = studentData[studentID].missedQuizzes;
+            } else {
+                document.getElementById('testScore').textContent = 'N/A';
+		document.getElementById('testScore2').textContent = 'N/A';
+		document.getElementById('testScore3').textContent = 'N/A';
+                document.getElementById('missedQuizzes').textContent = 'N/A';
+                alert('Student ID not found!');
+            }
+        }
+    </script>
+</body>
+</html>

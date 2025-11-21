@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA MIDTERM M3</title>
+    <style>
+        body {
+            font-family: Georgia, sans-serif;
+            margin: 30px;
+	align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        input[type="text"], button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #98FF98;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EXAM SCORES & MISSED ACTIVITIES</h1>
+<H5>SECTION M3</H5>
+        <form>
+            <label for="studentID">Enter Student ID (XX-XXXX-XXX):</label>
+            <input type="text" id="studentID" name="studentID" placeholder="XX-XXXX-XXX" required>
+            <button type="button" onclick="displayResults()">Get Results</button>
+        </form>
+
+        <div class="result">
+            <h2>Results</h2>
+            <p><strong>Prelim Score (100):</strong> <span id="testScore">--</span></p>
+ 	    <p><strong>Midterm Score (100):</strong> <span id="testScore2">--</span></p>
+		<p><strong>Midterm Grade (5):</strong> <span id="testScore3">--</span></p>
+            <p><strong>Missed Quizzes:</strong> <span id="missedQuizzes">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Embedded data (replace with your actual data)
+        const studentData = {
+'22-2648-893':{testScore: 96.4,testScore2: 95.3,testScore3: 4.9,missedQuizzes: ''},
+'24-4777-497':{testScore: 85.7,testScore2: 83.8,testScore3: 4.8,missedQuizzes: ''},
+'24-5255-173':{testScore: 57.1,testScore2: 82.8,testScore3: 4.5,missedQuizzes: ''},
+'24-0958-678':{testScore: 75,testScore2: 67.7,testScore3: 4.6,missedQuizzes: ''},
+'24-7036-390':{testScore: 78.6,testScore2: 81.2,testScore3: 3.8,missedQuizzes: 'Descriptive Statistic 1'},
+'24-4414-676':{testScore: 82.1,testScore2: 81.5,testScore3: 4.7,missedQuizzes: ''},
+'24-4772-876':{testScore: 96.4,testScore2: 74.5,testScore3: 4.8,missedQuizzes: ''},
+'24-3369-721':{testScore: 89.3,testScore2: 84.7,testScore3: 4.8,missedQuizzes: ''},
+'22-2783-487':{testScore: 85.7,testScore2: 83.3,testScore3: 4.8,missedQuizzes: ''},
+'24-3994-727':{testScore: 96.4,testScore2: 77.8,testScore3: 4.8,missedQuizzes: ''},
+'24-4636-939':{testScore: 92.9,testScore2: 71.2,testScore3: 4.7,missedQuizzes: ''},
+'24-0164-721':{testScore: 46.4,testScore2: 59.2,testScore3: 4.3,missedQuizzes: ''},
+'23-4783-453':{testScore: 82.1,testScore2: 60.7,testScore3: 4.6,missedQuizzes: ''},
+'24-5135-177':{testScore: 82.1,testScore2: 59.5,testScore3: 2.8,missedQuizzes: 'Descriptive statistic 2, 1-Sample Hypothesis Testing'},
+'24-4638-700':{testScore: 82.1,testScore2: 73.3,testScore3: 4.7,missedQuizzes: ''},
+'19-6322-178':{testScore: 64.3,testScore2: 68.3,testScore3: 3.6,missedQuizzes: '1-Sample Hypothesis Testing'},
+'25-4224-207':{testScore: 0,testScore2: 0,testScore3: 2.6,missedQuizzes: '1-Sample Hypothesis Testing'},
+'24-4591-926':{testScore: 96.4,testScore2: 85.3,testScore3: 4.9,missedQuizzes: ''},
+'24-5631-204':{testScore: 82.1,testScore2: 57.8,testScore3: 3.7,missedQuizzes: 'Descriptive statistic 2'},
+'19-5344-770':{testScore: 89.3,testScore2: 42.7,testScore3: 4.5,missedQuizzes: ''},
+'24-3115-635':{testScore: 89.3,testScore2: 70.8,testScore3: 3,missedQuizzes: 'Descriptive statistic 2, Confidence Interval'},
+'24-3270-785':{testScore: 60.7,testScore2: 92,testScore3: 3.8,missedQuizzes: 'Descriptive statistic 2'},
+'24-2393-710':{testScore: 75,testScore2: 87.5,testScore3: 4.7,missedQuizzes: ''},
+'24-0318-337':{testScore: 71.4,testScore2: 51,testScore3: 4.4,missedQuizzes: ''},
+'24-3958-732':{testScore: 78.6,testScore2: 58.3,testScore3: 3.7,missedQuizzes: 'Descriptive statistic 2'},
+'24-3853-845':{testScore: 60.7,testScore2: 86.5,testScore3: 4.6,missedQuizzes: ''},
+'24-4700-479':{testScore: 46.4,testScore2: 97.7,testScore3: 4.6,missedQuizzes: ''},
+'24-0142-887':{testScore: 67.9,testScore2: 57.7,testScore3: 4.4,missedQuizzes: ''},
+'24-0474-729':{testScore: 71.4,testScore2: 72.8,testScore3: 2.8,missedQuizzes: 'Descriptive statistic 2, 1-Sample Hypothesis Testing'},
+'24-4778-726':{testScore: 64.3,testScore2: 101,testScore3: 4.7,missedQuizzes: ''},
+'24-4725-523':{testScore: 96.4,testScore2: 59.8,testScore3: 3.8,missedQuizzes: '1-Sample Hypothesis Testing'},
+'15-2460-479':{testScore: 82.1,testScore2: 95.7,testScore3: 4.8,missedQuizzes: ''},
+'24-2218-405':{testScore: 71.4,testScore2: 95.3,testScore3: 4.8,missedQuizzes: ''},
+'24-0857-965':{testScore: 60.7,testScore2: 91.3,testScore3: 4.6,missedQuizzes: ''},
+'24-2350-478':{testScore: 96.4,testScore2: 82.7,testScore3: 4.8,missedQuizzes: ''},
+'24-0828-887':{testScore: 0,testScore2: 67.8,testScore3: 3.1,missedQuizzes: '1-Sample Hypothesis Testing'},
+'24-3654-239':{testScore: 96.4,testScore2: 62.7,testScore3: 4.7,missedQuizzes: ''},
+'24-4489-516':{testScore: 78.6,testScore2: 79.3,testScore3: 4.7,missedQuizzes: ''},
+'24-4134-869':{testScore: 100,testScore2: 89.3,testScore3: 4.9,missedQuizzes: ''},
+'24-1188-388':{testScore: 0,testScore2: 76.2,testScore3: 4.1,missedQuizzes: ''},
+'24-4339-705':{testScore: 50,testScore2: 88.2,testScore3: 4.5,missedQuizzes: ''},
+'24-5845-469':{testScore: 67.9,testScore2: 63.7,testScore3: 4.5,missedQuizzes: ''},
+'24-3230-613':{testScore: 92.9,testScore2: 97.3,testScore3: 4.9,missedQuizzes: ''},
+'24-4417-784':{testScore: 85.7,testScore2: 92.8,testScore3: 4.8,missedQuizzes: ''},
+'24-4254-195':{testScore: 53.6,testScore2: 72.5,testScore3: 4.4,missedQuizzes: ''},
+'24-2771-721':{testScore: 92.9,testScore2: 88.5,testScore3: 4.9,missedQuizzes: ''},
+'24-3759-174':{testScore: 53.6,testScore2: 90.7,testScore3: 4.6,missedQuizzes: ''},
+'24-0394-798':{testScore: 82.1,testScore2: 74.5,testScore3: 4.7,missedQuizzes: ''},
+'24-0923-408':{testScore: 82.1,testScore2: 75.3,testScore3: 4.7,missedQuizzes: ''},
+'24-4582-195':{testScore: 92.9,testScore2: 59.3,testScore3: 4.6,missedQuizzes: ''},
+
+        };
+
+        function displayResults() {
+            const studentID = document.getElementById('studentID').value;
+
+            // Check if the student ID exists in the data
+            if (studentData[studentID]) {
+                document.getElementById('testScore').textContent = studentData[studentID].testScore;
+		document.getElementById('testScore2').textContent = studentData[studentID].testScore2;
+		document.getElementById('testScore3').textContent = studentData[studentID].testScore3;
+                document.getElementById('missedQuizzes').textContent = studentData[studentID].missedQuizzes;
+            } else {
+                document.getElementById('testScore').textContent = 'N/A';
+		document.getElementById('testScore2').textContent = 'N/A';
+		document.getElementById('testScore3').textContent = 'N/A';
+                document.getElementById('missedQuizzes').textContent = 'N/A';
+                alert('Student ID not found!');
+            }
+        }
+    </script>
+</body>
+</html>
